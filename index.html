@@ -30,7 +30,7 @@
 <script>try{window.NG_T0=performance.now();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-intro');setTimeout(function(){document.documentElement.classList.remove('js-intro');window.NG_LATE=true;},7000);}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);
@@ -43,7 +43,7 @@
     --cobalt-soft:#8F96FF;
     --line:rgba(17,17,17,.14);
     --pad:clamp(20px,4.4vw,64px);
-    --serif:'Instrument Serif',Georgia,serif;
+    --serif:'Inter Tight',system-ui,sans-serif;
     --sans:'Inter Tight',system-ui,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -51,13 +51,13 @@
   html.ng-lock{overflow:hidden}
   html.lenis,html.lenis body{height:auto}
   .lenis.lenis-smooth{scroll-behavior:auto!important}
-  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased}
   img,video{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   ::selection{background:var(--cobalt);color:var(--paper)}
   :focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
-  .it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .it{font-weight:800;color:var(--cobalt)}
   .wrap{padding-inline:max(var(--pad),var(--sal)) max(var(--pad),var(--sar));max-width:1600px;margin-inline:auto}
   .kick{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
   .h2{font-weight:800;font-size:clamp(2.6rem,7vw,6.4rem);line-height:.9;letter-spacing:-.045em}
@@ -116,7 +116,6 @@
   .m-menu{visibility:hidden;transition:opacity .35s,visibility 0s .35s}
   .menu-open .m-menu{opacity:1;pointer-events:auto;visibility:visible;transition-delay:0s}
   .m-menu a{font-weight:800;font-size:clamp(2.4rem,11vw,4rem);letter-spacing:-.04em;line-height:1.05}
-  .m-menu a.it{font-weight:400}
   .m-menu a:hover{color:var(--cobalt)}
   @media (max-width:900px){
     .nav-links,.nav-cta{display:none}
@@ -152,7 +151,7 @@
   .hero .btn:hover{background:var(--cobalt);color:var(--paper)}
   .hero .ulink{color:var(--paper)}
   .hero-stats{display:flex;gap:clamp(20px,4vw,56px);flex-wrap:wrap;border-top:1px solid rgba(239,237,232,.2);padding-top:20px;margin-top:6px}
-  .hero-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4vw,3.6rem);line-height:1;font-variant-numeric:tabular-nums}
+  .hero-stats b{display:block;font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:clamp(2.4rem,4vw,3.6rem);line-height:1;font-variant-numeric:tabular-nums}
   .hero-stats span{font-size:.85rem;color:#B9B7B1}
   .hero-frame{position:relative;width:clamp(220px,21vw,320px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 1px rgba(239,237,232,.08)}
   .hero-frame video{width:100%;height:100%;object-fit:cover}
@@ -177,7 +176,42 @@
   .logo3d canvas{width:100%!important;height:100%!important;display:block}
 
   /* ---------- réalisations : showroom (inspiré de Mùn) ---------- */
-  .sw{position:relative;background:#0D0E14;color:var(--paper);overflow:hidden;padding:clamp(70px,7vw,100px) 0 clamp(60px,7vw,100px);--accent-c:#1E9E95;--R:860px;--cw:clamp(200px,min(17vw,28vh),270px)}
+  .sw{position:relative;background:#0D0E14;color:var(--paper);overflow:hidden;overflow:clip;--accent-c:#1E9E95;--R:860px;--cw:clamp(200px,min(17vw,28vh),270px)}
+  .sw-pin{position:relative;overflow:hidden;overflow:clip;padding:clamp(70px,7vw,100px) 0 clamp(60px,7vw,100px)}
+  .sw.pinned{height:330vh;height:330svh}
+  .sw.pinned .sw-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:84px 0 18px}
+  .sw.pinned{--cw:clamp(120px,18vh,240px)}
+  .sw.pinned .sw-pin>.wrap{width:100%}
+  .sw.pinned .sw-head .h2{font-size:clamp(1.6rem,3vw,2.6rem)}
+  .sw.pinned .sw-main{margin-top:8px}
+  .sw.pinned .sw-names{height:104px}
+  .sw.pinned .sw-side{min-height:0}
+  .sw.pinned .sw-works{flex:1;min-height:0;margin-top:14px}
+  .sw.pinned .sw-work.on{display:flex;flex-direction:column;height:100%}
+  .sw.pinned .sw-work .rp-tabs{margin-bottom:10px;flex:0 0 auto}
+  .sw.pinned .rp-panes{flex:1;height:auto;min-height:0}
+  .sw-prog{display:none}
+  .sw.pinned .sw-prog{display:flex;gap:6px;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:4}
+  .sw-prog i{width:26px;height:3px;border-radius:3px;background:rgba(239,237,232,.25);transition:background .4s}
+  .sw-prog i.on{background:var(--accent-c)}
+  @media (max-width:900px){
+    .sw.pinned{--cw:clamp(84px,15svh,170px)}
+    .sw.pinned .sw-pin{padding-top:80px}
+    .sw.pinned .sw-head{flex-wrap:nowrap;align-items:center}
+    .sw.pinned .sw-head .h2{display:none}
+    .sw.pinned .sw-count b{font-size:1.6rem}
+    .sw.pinned .sw-main{gap:10px;margin-top:4px}
+    .sw.pinned .sw-side.l{display:none}
+    .sw.pinned .sw-stage{height:calc(var(--cw) * 16 / 9 + 76px)}
+    .sw.pinned .sw-names{height:70px}
+    .sw.pinned .sw-name .kick{display:none}
+    .sw.pinned .sw-logo{width:32px;height:32px}
+    .sw.pinned .sw-name h3{font-size:1.5rem}
+    .sw.pinned .sw-kpis b{font-size:1.6rem}
+    .sw.pinned .sw-work .rp-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    .sw.pinned .sw-work .rp-tabs::-webkit-scrollbar{display:none}
+    .sw.pinned .rp-tab{flex:0 0 auto;padding:8px 14px}
+  }
   .sw-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
   .bub{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;transition:background 1.2s ease}
   .bub.b1{width:46vw;height:46vw;left:-12vw;top:8%;background:var(--accent-c);animation:bub1 16s ease-in-out infinite alternate}
@@ -190,8 +224,8 @@
   .sw-head .kick{color:var(--cobalt-soft)}
   .sw-head .h2{font-size:clamp(2.2rem,5vw,4.4rem)}
   .sw-head .it{color:var(--cobalt-soft)}
-  .sw-count{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);white-space:nowrap;flex:0 0 auto}
-  .sw-count b{font-weight:400;font-size:clamp(2.6rem,4vw,3.8rem);line-height:1}
+  .sw-count{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-weight:800;letter-spacing:-.05em;white-space:nowrap;flex:0 0 auto}
+  .sw-count b{font-size:clamp(2.6rem,4vw,3.8rem);line-height:1}
   .sw-count span{color:#8B8A86;font-size:1.2rem}
   .sw-main{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:center;margin-top:clamp(24px,4vw,50px)}
   .sw-stage{position:relative;width:calc(var(--cw) * 1.9);height:calc(var(--cw) * 16 / 9 + 120px)}
@@ -227,7 +261,7 @@
   .sw-kpis div{transform:translateX(20px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s}
   .sw-kpis.on div{transform:none;opacity:1}
   .sw-kpis.on div:nth-child(2){transition-delay:.45s}.sw-kpis.on div:nth-child(3){transition-delay:.55s}
-  .sw-kpis b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,4vw,4rem);line-height:1}
+  .sw-kpis b{display:block;font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:clamp(2.6rem,4vw,4rem);line-height:1}
   .sw-kpis span{font-size:.85rem;color:#B9B7B1}
   .sw-works{position:relative;z-index:2;margin-top:clamp(30px,4vw,60px)}
   .sw-work{display:none}
@@ -282,17 +316,6 @@
   .trail{position:fixed;inset:0;z-index:390;pointer-events:none}
 
   /* ---------- pour qui / promesse ---------- */
-  .promise{padding-block:clamp(80px,10vw,140px)}
-  .promise-head{max-width:860px}
-  .promise-head .lead{margin-top:22px;max-width:56ch}
-  .promise-list{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(40px,5vw,70px)}
-  .promise-list li{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:8px}
-  .promise-list li:nth-child(-n+2){border-top-color:var(--cobalt)}
-  .promise-list .pn{font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:1;color:var(--cobalt)}
-  .promise-list h3{font-weight:800;font-size:clamp(1.4rem,2vw,1.9rem);letter-spacing:-.035em;line-height:1}
-  .promise-list p{color:var(--ink-2);font-size:.98rem}
-  @media (max-width:900px){.promise-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:520px){.promise-list{grid-template-columns:1fr}}
 
   /* ---------- tactile : pictogramme Play sur les vidéos, textes plus lisibles ---------- */
   @media (hover:none){
@@ -340,7 +363,7 @@
   .wcard .num{position:absolute;left:16px;top:14px;font-size:.72rem;letter-spacing:.18em;color:#fff;text-transform:uppercase;z-index:2;mix-blend-mode:difference}
   .wcard h3{font-weight:800;font-size:clamp(1.6rem,2.4vw,2.3rem);letter-spacing:-.035em;line-height:1}
   .wcard .meta{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
-  .wcard .meta b{color:var(--ink);font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1}
+  .wcard .meta b{color:var(--ink);font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:1.5rem;line-height:1}
   @media (max-width:900px){.works-pin{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.works-pin::-webkit-scrollbar{display:none}.wcard{scroll-snap-align:start;width:78vw}}
 
   /* ---------- études de cas ---------- */
@@ -356,7 +379,7 @@
   .step p{font-size:1.08rem}
   .step p b{font-weight:600}
   .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:clamp(40px,5vw,64px) 0}
-  .kpi b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,4.6vw,4.4rem);line-height:1}
+  .kpi b{display:block;font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:clamp(2.6rem,4.6vw,4.4rem);line-height:1}
   .kpi span{font-size:.88rem;color:var(--ink-2)}
   .reel{display:flex;gap:14px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--stone) transparent;padding-bottom:10px;scroll-snap-type:x proximity}
   .reel>*{flex:0 0 clamp(150px,15vw,220px);aspect-ratio:9/16;background:var(--ink);position:relative;overflow:hidden;scroll-snap-align:start}
@@ -364,7 +387,7 @@
   .reel .v{position:absolute;right:8px;top:8px;background:rgba(17,17,17,.7);color:#fff;font-size:.68rem;font-weight:600;padding:4px 8px;z-index:2}
   .reel .t{position:absolute;left:8px;bottom:8px;background:var(--paper);color:var(--ink);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;z-index:2}
   .reel .more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:transparent;box-shadow:inset 0 0 0 1px var(--ink);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;transition:background .3s,color .3s}
-  .reel .more .n{font-family:var(--serif);font-size:3rem;line-height:1;letter-spacing:0}
+  .reel .more .n{font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:3rem;line-height:1;letter-spacing:0}
   .reel .more:hover{background:var(--ink);color:var(--paper)}
   .reel-l{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);margin:30px 0 12px}
   .proofs{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;align-items:center}
@@ -395,7 +418,7 @@
   .block .proofs{margin-top:20px;grid-column:2}
   @media (max-width:900px){.block .proofs{grid-column:auto}}
   .more-cases-btn{display:flex;justify-content:center;padding-block:clamp(40px,5vw,70px) clamp(60px,8vw,110px)}
-  .more-cases-btn .btn span{font-family:var(--serif);font-size:1.3rem;line-height:.5;transition:transform .3s}
+  .more-cases-btn .btn span{font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:1.3rem;line-height:.5;transition:transform .3s}
   .more-cases-btn .btn[aria-expanded="true"] span{transform:rotate(45deg)}
   @media (max-width:900px){.block{grid-template-columns:1fr}}
 
@@ -511,18 +534,18 @@
   .plan.hot .tag{color:var(--cobalt)}
   .plan h3{font-weight:800;font-size:2.2rem;letter-spacing:-.04em;line-height:1}
   .plan .for{color:var(--ink-2);min-height:3em}
-  .plan .price{font-family:var(--serif);font-size:3.6rem;line-height:1}
-  .plan .price small{font-family:var(--sans);font-size:.9rem;color:var(--ink-2)}
+  .plan .price{font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:3.6rem;line-height:1}
+  .plan .price small{font-family:var(--sans);font-size:.9rem;color:var(--ink-2);font-weight:500;letter-spacing:0;margin-left:4px}
   .plan ul{list-style:none;margin:6px 0 16px}
   .plan li{padding:10px 0;border-top:1px solid var(--line);font-size:.96rem}
   .plan .btn{margin-top:auto;justify-content:center}
   .units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:50px}
   .unit{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:1rem}
-  .unit b{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1;white-space:nowrap}
+  .unit b{font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:1.5rem;line-height:1;white-space:nowrap}
   .pack{margin-top:50px;background:var(--ink);color:var(--paper);padding:clamp(28px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
   .pack h3{font-weight:800;font-size:clamp(1.8rem,3.4vw,3rem);letter-spacing:-.04em;line-height:1}
   .pack p{color:#B9B7B1;margin-top:10px;max-width:52ch}
-  .pack .price{font-family:var(--serif);font-size:clamp(2.6rem,4vw,3.6rem);line-height:1}
+  .pack .price{font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:clamp(2.6rem,4vw,3.6rem);line-height:1}
   .pack .btn{background:var(--paper);color:var(--ink)}
   .pack .btn:hover{background:var(--cobalt);color:var(--paper)}
   .p-note{margin-top:22px;color:var(--ink-2);font-size:.92rem}
@@ -532,7 +555,7 @@
   .method{padding-block:clamp(80px,10vw,150px)}
   .steps5{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:50px;counter-reset:s}
   .steps5 li{counter-increment:s;border-top:1px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;gap:8px}
-  .steps5 li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);font-size:3rem;line-height:1}
+  .steps5 li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:3rem;line-height:1}
   .steps5 b{font-weight:600}
   .steps5 span{color:var(--ink-2);font-size:.95rem}
   @media (max-width:900px){.steps5{grid-template-columns:1fr}}
@@ -544,7 +567,7 @@
   .faq details:first-child{border-top:1px solid var(--ink)}
   .faq summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;gap:20px;font-weight:600;font-size:1.15rem}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";font-family:var(--serif);font-size:2rem;line-height:.6;transition:transform .3s}
+  .faq summary::after{content:"+";font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:2rem;line-height:.6;transition:transform .3s}
   .faq details[open] summary::after{transform:rotate(45deg)}
   .faq details p{padding:0 0 24px;color:var(--ink-2);max-width:62ch}
   @media (max-width:900px){.faq-grid{grid-template-columns:1fr}}
@@ -579,22 +602,6 @@
   @media (prefers-reduced-motion:reduce){.marquee-t,.badge svg{animation:none}}
 
   /* Présence digitale */
-  .pd-steps{list-style:none;margin-top:clamp(40px,5vw,70px);display:grid;gap:clamp(36px,5vw,64px)}
-  .pd-steps>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,60px);border-top:2px solid var(--ink);padding-top:22px}
-  .pd-h .pn{font-family:var(--serif);font-weight:400;font-size:3rem;line-height:1;color:var(--cobalt)}
-  .pd-h h3{font-weight:800;font-size:clamp(1.8rem,3.4vw,2.8rem);letter-spacing:-.04em;line-height:1;margin:10px 0}
-  .pd-h p{color:var(--ink-2)}
-  .pd-bricks{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
-  .pd-bricks li{border-top:1px solid var(--line);padding-top:14px}
-  .pd-bricks h4{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;margin-bottom:6px}
-  .pd-bricks p{font-size:.95rem;color:var(--ink-2);margin-top:4px}
-  .pd-bricks p b{color:var(--ink);font-weight:600}
-  .pd-why{margin-top:clamp(60px,8vw,110px)}
-  .pd-market{margin-top:34px;border-collapse:collapse;width:min(100%,560px);font-size:.98rem}
-  .pd-market caption{text-align:left;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);padding-bottom:10px}
-  .pd-market th,.pd-market td{border-top:1px solid var(--line);padding:10px 0;text-align:left;font-weight:400}
-  .pd-market td{text-align:right;font-family:var(--serif);font-size:1.2rem}
-  @media (max-width:900px){.pd-steps>li{grid-template-columns:1fr}.pd-bricks{grid-template-columns:1fr}}
   .sv-media.gmock{background:#F7F6F2;color:#111;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:.78rem;line-height:1.35;text-transform:none;letter-spacing:0}
   .gm-q{background:#fff;border-radius:99px;padding:9px 14px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
   .gm-q::before{content:"⌕ ";color:#2F3BFF}
@@ -613,7 +620,7 @@
   .tk-user{display:flex;align-items:center;gap:7px;font-size:.78rem}
   .tk-user img{width:26px!important;height:26px!important;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px #fff}
   .tk-desc{font-size:.8rem;line-height:1.25}
-  .tk-n{display:inline-flex;align-items:center;gap:6px;font-family:var(--serif);font-size:1.5rem;line-height:1}
+  .tk-n{display:inline-flex;align-items:center;gap:6px;font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:1.5rem;line-height:1}
   .tk-n i{font-style:normal;font-family:var(--sans);font-size:.7rem}
   .tk-play{left:50%;top:44%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.92);transition:opacity .3s,transform .3s}
   .tk-play::before{content:"";position:absolute;left:21px;top:16px;border-left:17px solid #111;border-top:11px solid transparent;border-bottom:11px solid transparent}
@@ -629,21 +636,84 @@
   .plan ul.cmp b{font-weight:800}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   /* présence digitale : moins de texte, glisser sur téléphone */
-  .pd-swipe{display:none}
-  .pd-bricks p{margin-top:2px}
+  .pd{padding-block:clamp(70px,9vw,130px)}
+  .pd-cards{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(32px,4vw,56px)}
+  .pd-cards>li{border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+  .pd-cards>li.main{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .pd-cards .pn{font-size:1rem;font-weight:800;color:var(--cobalt);letter-spacing:.06em}
+  .pd-cards>li.main .pn{color:var(--cobalt-soft)}
+  .pd-cards h3{font-weight:800;font-size:clamp(1.8rem,3vw,2.6rem);letter-spacing:-.045em;line-height:1}
+  .pd-cards p{color:var(--ink-2);font-size:.98rem}
+  .pd-cards>li.main p{color:#C9C7C1}
+  .pd-chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+  .pd-chips li{font-size:.74rem;padding:5px 11px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line)}
+  .pd-cards>li.main .pd-chips li{background:var(--cobalt);color:#fff;box-shadow:none}
+  .pd-local{margin-top:22px;display:flex;align-items:center;gap:10px;font-weight:600}
+  .pd-local i{width:9px;height:9px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 5px rgba(47,59,255,.15)}
   @media (max-width:900px){
-    .pd-steps{gap:34px}
-    .pd-steps>li{gap:14px}
-    .pd-h .pn{font-size:2.2rem}.pd-h h3{margin:6px 0}
-    .pd-bricks,.pd-why .promise-list{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding:2px var(--pad) 6px;scroll-padding:0 var(--pad)}
-    .pd-bricks::-webkit-scrollbar,.pd-why .promise-list::-webkit-scrollbar{display:none}
-    .pd-bricks li,.pd-why .promise-list li{flex:0 0 76%;scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--paper)}
-    .pd-bricks li:only-child{flex-basis:100%}
-    .pd-why .promise-list li{border-top:1px solid var(--line)}
-    .pd-why .promise-list li:nth-child(-n+2){border-top-color:var(--line)}
-    .pd-why{margin-top:50px}
-    .pd-swipe{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:8px}
+    .pd-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+    .pd-cards::-webkit-scrollbar{display:none}
+    .pd-cards>li{flex:0 0 82%;scroll-snap-align:start}
   }
+  .mkt{margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line);padding-top:18px}
+  .mkt-t{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+  .mkt ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+  .mkt li{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+  .mkt li span{font-size:.85rem;color:var(--ink-2)}
+  .mkt li b{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink-2)}
+  .mkt li b small{font-weight:500;font-size:.8rem;letter-spacing:0}
+  @media (max-width:700px){.mkt ul{grid-template-columns:1fr;gap:0}.mkt li{flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line)}.mkt li b{font-size:1rem;white-space:nowrap}}
+  /* ---------- test présence digitale ---------- */
+  .qz{position:relative;background:#0D0E14;color:var(--paper);overflow:hidden;padding:clamp(80px,10vw,140px) 0;--accent-c:#2F3BFF}
+  .qz-in{position:relative;z-index:2}
+  .qz .kick{color:var(--cobalt-soft)}.qz .it{color:var(--cobalt-soft)}.qz .lead{color:#C9C7C1;margin-top:20px;max-width:56ch}
+  .qz-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:clamp(36px,5vw,60px);align-items:start}
+  .qz-form{display:flex;flex-direction:column;gap:26px}
+  .qz fieldset{border:none;display:flex;flex-direction:column;gap:12px}
+  .qz legend{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#B9B7B1;margin-bottom:12px}
+  .qz legend b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--cobalt);color:#fff;align-items:center;justify-content:center;margin-right:8px;font-size:.75rem;letter-spacing:0}
+  .qz legend output{color:var(--paper);font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:1.3rem;letter-spacing:0;text-transform:none}
+  .qz-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .qz-chips button{padding:10px 16px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(239,237,232,.3);font-size:.9rem;min-height:44px;transition:background .25s,color .25s,box-shadow .25s}
+  .qz-chips button:hover{box-shadow:inset 0 0 0 1px var(--paper)}
+  .qz-chips button.on{background:var(--paper);color:var(--ink)}
+  .qz select{appearance:none;-webkit-appearance:none;background:rgba(239,237,232,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23EFEDE8' stroke-width='1.5'/%3E%3C/svg%3E") right 16px center/12px no-repeat;color:var(--paper);border:1px solid rgba(239,237,232,.3);border-radius:14px;padding:12px 44px 12px 16px;font:inherit;font-size:1rem;min-height:48px;max-width:340px}
+  .qz select option{color:#111}
+  .qz-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .qz-checks label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(239,237,232,.2);cursor:pointer;font-size:.92rem;line-height:1.3;transition:background .25s,box-shadow .25s}
+  .qz-checks input{appearance:none;-webkit-appearance:none;flex:0 0 20px;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(239,237,232,.5);margin-top:1px;display:grid;place-content:center;transition:background .2s}
+  .qz-checks input:checked{background:var(--cobalt);border-color:var(--cobalt)}
+  .qz-checks input:checked::after{content:"✓";color:#fff;font-size:.75rem;font-weight:800}
+  .qz-checks input:focus-visible{outline:2px solid var(--cobalt-soft);outline-offset:2px}
+  .qz-checks label:has(input:checked){background:rgba(47,59,255,.18);box-shadow:inset 0 0 0 1px var(--cobalt)}
+  .qz input[type=range]{width:100%;max-width:420px;accent-color:var(--cobalt);min-height:32px}
+  .qz-res{position:sticky;top:100px;background:rgba(239,237,232,.06);border:1px solid rgba(239,237,232,.14);border-radius:26px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .qz-score{display:flex;align-items:center;gap:18px}
+  .qz-score svg{width:96px;height:96px;transform:rotate(-90deg);flex:0 0 auto}
+  .qz-score circle{fill:none;stroke-width:10;stroke:rgba(239,237,232,.12)}
+  .qz-score #qzArc{stroke:var(--qz-c,#FF5A5F);stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),stroke .5s}
+  .qz-score b{font-family:var(--serif);font-weight:800;letter-spacing:-.05em;font-size:clamp(3.4rem,6vw,4.6rem);line-height:1;font-variant-numeric:tabular-nums}
+  .qz-score span{color:#B9B7B1;font-size:1rem;margin-left:4px}
+  .qz-verdict{font-weight:800;font-size:1.4rem;letter-spacing:-.02em;color:var(--qz-c,#FF5A5F);transition:color .5s}
+  .qz small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#B9B7B1;margin-bottom:6px}
+  .qz-serp{background:#F7F6F2;color:#111;border-radius:18px;padding:14px}
+  .qz-q{background:#fff;border-radius:99px;padding:9px 14px;box-shadow:0 1px 4px rgba(0,0,0,.12);font-size:.88rem;margin-bottom:12px}
+  .qz-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .qz-cols small{color:#6b6a66}
+  .qz-cols ol{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:.78rem}
+  .qz-cols li{background:#fff;border-radius:8px;padding:6px 8px;color:#777;display:flex;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qz-cols li i{font-style:normal;color:#aaa;flex:0 0 auto}
+  .qz-cols li.you{color:#111;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--cobalt)}
+  .qz-cols li.you.low{box-shadow:inset 0 0 0 1.5px #FF5A5F}
+  .qz-cols li.gone{background:transparent;border:1px dashed #c9c7c1;color:#FF5A5F;font-weight:600;white-space:normal}
+  .qz-miss p{font-size:.98rem;line-height:1.4}
+  .qz-reco{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid rgba(239,237,232,.14);padding-top:14px}
+  .qz-reco b{font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+  .qz-note{font-size:.76rem;color:#8B8A86}
+  .qz .btn{background:var(--paper);color:var(--ink);justify-content:center}
+  .qz .btn:hover{background:var(--cobalt);color:var(--paper)}
+  @media (max-width:900px){.qz-grid{grid-template-columns:1fr}.qz-res{position:relative;top:0}.qz-checks{grid-template-columns:1fr}}
+  @media (max-width:420px){.qz-cols{grid-template-columns:1fr}.qz-reco{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="no-js">
@@ -659,6 +729,7 @@
     <a href="#travaux">Réalisations</a>
     <a href="#services">Services</a>
     <a href="#site-web">Sites web</a>
+    <a href="#test">Test gratuit</a>
     <a href="#tarifs">Tarifs</a>
   </nav>
   <a href="#contact" class="nav-cta" data-wa>Audit gratuit</a>
@@ -711,57 +782,10 @@
 
 
 
-<section class="promise pd" id="pourquoi" aria-label="Plus de clients grâce à Internet">
-  <div class="wrap">
-    <div class="promise-head">
-      <div class="kick">Présence digitale · Presles et alentours</div>
-      <h2 class="h2 rv" style="margin-top:14px">Plus de clients grâce à Internet,<br><span class="it">pas seulement les réseaux.</span></h2>
-      <p class="lead rv">Pas juste « des petites vidéos » : toute votre présence en ligne, pour plus de clients sérieux. En 3 étapes.</p>
-    </div>
-    <ol class="pd-steps">
-      <li>
-        <div class="pd-h"><b class="pn">01</b><h3>Être trouvé</h3><p>Quand quelqu'un cherche votre métier près de chez lui, c'est vous qu'il voit.</p><span class="pd-swipe" aria-hidden="true">Faites glisser →</span></div>
-        <ul class="pd-bricks">
-          <li><h4>Fiche Google</h4><p>Fiche complète sur Google et Maps : c'est là qu'on vous cherche en premier.</p></li>
-          <li><h4>Annuaires</h4><p>Les mêmes infos partout (Pages Jaunes, Apple Plans…) pour que Google vous fasse confiance.</p></li>
-          <li><h4>Site simple</h4><p>Un site clair et rapide sur téléphone, avec un bouton pour vous appeler.</p></li>
-          <li><h4>Articles SEO</h4><p>Des articles « métier + ville » qui vous amènent des visites chaque mois.</p></li>
-          <li><h4>Référencement IA</h4><p>Être cité quand on demande à ChatGPT ou Gemini « un bon coiffeur près de chez moi ».</p></li>
-        </ul>
-      </li>
-      <li>
-        <div class="pd-h"><b class="pn">02</b><h3>Être choisi</h3><p>Entre vous et le concurrent d'à côté, le client choisit celui qui inspire confiance.</p><span class="pd-swipe" aria-hidden="true">Faites glisser →</span></div>
-        <ul class="pd-bricks">
-          <li><h4>Avis Google</h4><p>Plus d'avis, et une réponse à chacun : la note fait souvent le choix.</p></li>
-          <li><h4>Image pro</h4><p>Charte, logo, stories à la une : une image qui inspire confiance.</p></li>
-        </ul>
-      </li>
-      <li>
-        <div class="pd-h"><b class="pn">03</b><h3>Être suivi</h3><p>Ceux qui vous découvrent reviennent, et parlent de vous.</p></div>
-        <ul class="pd-bricks">
-          <li><h4>Vidéos et posts réguliers</h4><p>Reels, TikTok et posts réguliers pour qu'on parle de vous et qu'on revienne.</p></li>
-        </ul>
-      </li>
-    </ol>
-    <div class="pd-why">
-      <div class="kick">Pourquoi moi</div>
-      <ul class="promise-list">
-        <li><b class="pn">A</b><h3>Je suis dans le coin</h3><p>Basé à Presles, je me déplace dans tout le Val-d'Oise et je réponds vite.</p></li>
-        <li><b class="pn">B</b><h3>Un seul interlocuteur</h3><p>Google, site, avis, réseaux, vidéos : une seule personne pour tout.</p></li>
-        <li><b class="pn">C</b><h3>Moins cher qu'une agence</h3><p>Seul et aidé par l'IA : vous payez le résultat, pas une structure.</p></li>
-        <li><b class="pn">D</b><h3>Un travail déjà prouvé</h3><p>Le Continent Store, 1001 Parfums, Martine-Aimée me font confiance.</p></li>
-      </ul>
-      <table class="pd-market">
-        <caption>Ordres de grandeur du marché, pour comparer</caption>
-        <tr><th scope="row">Agence réseaux sociaux</th><td>500 à 1 500 € / mois</td></tr>
-        <tr><th scope="row">Référencement Google</th><td>300 à 1 000 € / mois</td></tr>
-        <tr><th scope="row">Site vitrine</th><td>1 500 à 5 000 €</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
+
 
 <section class="sw" id="travaux" aria-label="Réalisations" style="--accent-c:#1E9E95">
+  <div class="sw-pin">
   <div class="sw-bg" aria-hidden="true"><i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i><i class="bub b4"></i></div>
   <div class="sw-head wrap">
     <div><div class="kick">Réalisations</div><h2 class="h2" style="margin-top:14px">Trois marques, <span class="it">trois transformations.</span></h2></div>
@@ -778,7 +802,9 @@
     </div>
     <div class="sw-side r"><div class="sw-kpis on" data-c="0"><div><b>202K</b><span>vues Instagram en 30 jours</span></div><div><b>85</b><span>publications</span></div><div><b>5</b><span>réseaux gérés</span></div></div><div class="sw-kpis" data-c="1"><div><b>13,2K</b><span>abonnés (parti de 32)</span></div><div><b>4,6M</b><span>vues en 12 mois</span></div><div><b>279,9K</b><span>vues sur une vidéo</span></div></div><div class="sw-kpis" data-c="2"><div><b>4</b><span>vidéos livrées</span></div><div><b>3</b><span>gammes présentées</span></div><div><b>1</b><span>journée de tournage</span></div></div></div>
   </div>
+  <div class="sw-prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   <div class="sw-works wrap"><div class="sw-work on" data-c="0" id="cas-tutoria"><div class="rp-tabs" role="tablist" aria-label="Contenus réalisés"><button type="button" role="tab" class="rp-tab on" aria-selected="true" data-tab="0">Contenu</button><button type="button" role="tab" class="rp-tab" aria-selected="false" data-tab="1">Feed</button><button type="button" role="tab" class="rp-tab" aria-selected="false" data-tab="2">Motion</button><button type="button" role="tab" class="rp-tab" aria-selected="false" data-tab="3">Vignettes</button></div><div class="rp-panes"><div class="rp-pane on" role="tabpanel" data-pane="0"><div class="row"><div class="tile" data-cursor="Play"><span class="t">Vos droits</span><video data-hover src="assets/videos/tutoria-droits-dys.mp4" poster="assets/posters/tutoria-droits-dys.jpg" muted loop playsinline preload="none"></video></div><div class="tile" data-cursor="Play"><span class="t">Recrutement</span><video data-hover src="assets/videos/tutoria-rh.mp4" poster="assets/posters/tutoria-rh.jpg" muted loop playsinline preload="none"></video></div></div></div><div class="rp-pane" role="tabpanel" data-pane="1"><div class="row"><div class="ba" data-ba><img src="assets/insta/tutoria-feed-avant.jpg" alt="Feed Tutoria avant" loading="lazy" decoding="async"><img class="after" src="assets/insta/tutoria-feed-apres.jpg" alt="Feed Tutoria après" loading="lazy" decoding="async"><span class="lb l">Avant</span><span class="lb r">Après</span><div class="hd"></div></div><div class="tile wide6" data-zoom><span class="t">Profil &amp; à la une</span><img src="assets/insta/tutoria-profil-2026.jpg" alt="Profil Instagram Tutoria Cergy : 202,1 K vues en 30 jours, stories à la une et feed" loading="lazy"></div></div></div><div class="rp-pane" role="tabpanel" data-pane="2"><div class="row"><div class="tile" data-cursor="Play"><span class="t">Site</span><video data-hover src="assets/videos/tutoria-motion-site.mp4" poster="assets/posters/tutoria-motion-site.jpg" muted loop playsinline preload="none"></video></div><div class="tile" data-cursor="Play"><span class="t">Appli</span><video data-hover src="assets/videos/tutoria-motion-appli.mp4" poster="assets/posters/tutoria-motion-appli.jpg" muted loop playsinline preload="none"></video></div></div></div><div class="rp-pane" role="tabpanel" data-pane="3"><div class="row"><div class="tile" data-zoom><span class="t">Vignette</span><img src="assets/vignettes/vig-dates-college.jpg" alt="Vignette : dates clés du collège" loading="lazy"></div><div class="tile" data-zoom><span class="t">Vignette</span><img src="assets/vignettes/vig-faq-ep2.jpg" alt="Vignette : série FAQ" loading="lazy"></div><div class="tile" data-zoom><span class="t">Vignette</span><img src="assets/vignettes/vig-urssaf.jpg" alt="Vignette : l'avance immédiate" loading="lazy"></div><div class="tile" data-zoom><span class="t">Story</span><img src="assets/stories/story-sondage-impot.jpg" alt="Story : sondage" loading="lazy"></div><div class="tile" data-zoom><span class="t">Story</span><img src="assets/stories/story-test-semaine.jpg" alt="Story : test de la semaine" loading="lazy"></div></div></div></div></div><div class="sw-work" data-c="1" id="cas-continent"><div class="rp-tabs" role="tablist" aria-label="Contenus réalisés"><button type="button" role="tab" class="rp-tab on" aria-selected="true" data-tab="0">Résultats</button><button type="button" role="tab" class="rp-tab" aria-selected="false" data-tab="1">Feed</button><button type="button" role="tab" class="rp-tab" aria-selected="false" data-tab="2">Contenu</button><button type="button" role="tab" class="rp-tab" aria-selected="false" data-tab="3">Site web</button><button type="button" role="tab" class="rp-tab" aria-selected="false" data-tab="4">Motion</button></div><div class="rp-panes"><div class="rp-pane on" role="tabpanel" data-pane="0"><div class="row"><button class="proof" type="button" data-full="assets/dashboards/continent-vues.jpg"><img src="assets/dashboards/continent-vues.jpg" alt="Statistiques TikTok : 4,6 M de vues sur 12 mois" loading="lazy" decoding="async"><span>4,6 M vues · 12 mois</span></button><button class="proof" type="button" data-full="assets/dashboards/continent-followers.jpg"><img src="assets/dashboards/continent-followers.jpg" alt="Statistiques TikTok : 13 206 abonnés" loading="lazy" decoding="async"><span>13 206 abonnés</span></button></div></div><div class="rp-pane" role="tabpanel" data-pane="1"><div class="row"><div class="ba" data-ba><img src="assets/insta/continent-avant.jpg" alt="Feed Continent Store avant" loading="lazy" decoding="async"><img class="after" src="assets/insta/continent-apres.jpg" alt="Feed Continent Store après" loading="lazy" decoding="async"><span class="lb l">Avant</span><span class="lb r">Après</span><div class="hd"></div></div></div></div><div class="rp-pane" role="tabpanel" data-pane="2"><div class="row"><div class="tile tk" data-cursor="Play"><video data-hover src="assets/videos/continent-1.mp4" poster="assets/posters/continent-1.jpg" muted loop playsinline preload="none" aria-label="Vidéo du maillot de la Côte d'Ivoire"></video><span class="tk-top"><svg class="tk-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.1 1.6 3.6 3.7 3.9v3c-1.400 0-2.600-.4-3.700-1.100v6.000c0 3.300-2.500 5.700-5.600 5.700S5.500 18 5.500 14.900c0-3.300 2.800-5.900 6.200-5.500v3.100c-1.600-.3-3.100.800-3.100 2.400 0 1.400 1.100 2.500 2.500 2.500s2.500-1.100 2.500-2.600V3h3z"/></svg> TikTok</span><span class="tk-play" aria-hidden="true"></span><span class="tk-info"><span class="tk-user"><img src="assets/logos/continent.png" alt="" loading="lazy" decoding="async"><b>@le.continent.store</b></span><span class="tk-desc">Maillot Côte d'Ivoire · déballage</span><span class="tk-n"><i>▶</i>279,9K vues</span></span></div><div class="tile tk" data-cursor="Play"><video data-hover src="assets/videos/continent-2.mp4" poster="assets/posters/continent-2.jpg" muted loop playsinline preload="none" aria-label="Vidéo du maillot du Nigeria"></video><span class="tk-top"><svg class="tk-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.1 1.6 3.6 3.7 3.9v3c-1.400 0-2.600-.4-3.700-1.100v6.000c0 3.300-2.500 5.700-5.600 5.700S5.500 18 5.500 14.900c0-3.300 2.800-5.900 6.200-5.500v3.100c-1.600-.3-3.100.800-3.100 2.400 0 1.400 1.100 2.500 2.500 2.500s2.500-1.100 2.500-2.600V3h3z"/></svg> TikTok</span><span class="tk-play" aria-hidden="true"></span><span class="tk-info"><span class="tk-user"><img src="assets/logos/continent.png" alt="" loading="lazy" decoding="async"><b>@le.continent.store</b></span><span class="tk-desc">Maillot Nigeria · déballage</span><span class="tk-n"><i>▶</i>84,5K vues</span></span></div><div class="tile tk" data-cursor="Play"><video data-hover src="assets/videos/continent-3.mp4" poster="assets/posters/continent-3.jpg" muted loop playsinline preload="none" aria-label="Vidéo du maillot de l'Espagne"></video><span class="tk-top"><svg class="tk-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.1 1.6 3.6 3.7 3.9v3c-1.400 0-2.600-.4-3.700-1.100v6.000c0 3.300-2.500 5.700-5.600 5.700S5.500 18 5.500 14.900c0-3.300 2.800-5.900 6.200-5.500v3.100c-1.600-.3-3.100.800-3.100 2.400 0 1.400 1.100 2.500 2.500 2.500s2.500-1.100 2.500-2.600V3h3z"/></svg> TikTok</span><span class="tk-play" aria-hidden="true"></span><span class="tk-info"><span class="tk-user"><img src="assets/logos/continent.png" alt="" loading="lazy" decoding="async"><b>@le.continent.store</b></span><span class="tk-desc">Maillot Espagne · déballage</span><span class="tk-n"><i>▶</i>76,2K vues</span></span></div><div class="tile tk" data-cursor="Play"><video data-hover src="assets/videos/continent-prez.mp4" poster="assets/posters/continent-prez.jpg" muted loop playsinline preload="none" aria-label="Vidéo de présentation de la boutique"></video><span class="tk-top"><svg class="tk-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.1 1.6 3.6 3.7 3.9v3c-1.400 0-2.600-.4-3.700-1.100v6.000c0 3.300-2.500 5.700-5.600 5.700S5.500 18 5.500 14.900c0-3.300 2.800-5.900 6.200-5.500v3.100c-1.600-.3-3.100.800-3.100 2.400 0 1.400 1.100 2.500 2.500 2.500s2.500-1.100 2.500-2.600V3h3z"/></svg> TikTok</span><span class="tk-play" aria-hidden="true"></span><span class="tk-info"><span class="tk-user"><img src="assets/logos/continent.png" alt="" loading="lazy" decoding="async"><b>@le.continent.store</b></span><span class="tk-desc">La boutique et ses maillots</span></span></div></div></div><div class="rp-pane" role="tabpanel" data-pane="3"><div class="row"><a class="site-tile" href="#site-web" data-cursor="Voir"><video src="assets/sites/continent-demo.mp4" poster="assets/sites/continent-demo.jpg" muted loop playsinline preload="none" data-hover></video></a></div></div><div class="rp-pane" role="tabpanel" data-pane="4"><div class="row"><div class="tile" data-cursor="Play"><span class="t">Motion</span><video data-hover src="assets/motion/continent.mp4" poster="assets/motion/continent.jpg" muted loop playsinline preload="none"></video></div></div></div></div></div><div class="sw-work" data-c="2" id="cas-lr"><div class="rp-tabs" role="tablist" aria-label="Contenus réalisés"><button type="button" role="tab" class="rp-tab on" aria-selected="true" data-tab="0">Reels</button><button type="button" role="tab" class="rp-tab" aria-selected="false" data-tab="1">Teaser</button></div><div class="rp-panes"><div class="rp-pane on" role="tabpanel" data-pane="0"><div class="row"><div class="tile" data-cursor="Play"><span class="t">Détox</span><video data-hover src="assets/videos/lr-detox.mp4" poster="assets/posters/lr-detox.jpg" muted loop playsinline preload="none"></video></div><div class="tile" data-cursor="Play"><span class="t">Gammes</span><video data-hover src="assets/videos/lr-gammes.mp4" poster="assets/posters/lr-gammes.jpg" muted loop playsinline preload="none"></video></div><div class="tile" data-cursor="Play"><span class="t">Soin visage</span><video data-hover src="assets/videos/lr-soin.mp4" poster="assets/posters/lr-soin.jpg" muted loop playsinline preload="none"></video></div></div></div><div class="rp-pane" role="tabpanel" data-pane="1"><div class="row"><div class="tile" data-cursor="Play"><span class="t">Teaser</span><video data-hover src="assets/videos/lr-teaser.mp4" poster="assets/posters/lr-teaser.jpg" muted loop playsinline preload="none"></video></div></div></div></div></div></div>
+  </div>
 </section>
 
 <div class="more-cases-btn wrap"><button class="btn line" type="button" id="moreCasesBtn" aria-expanded="false" aria-controls="moreCases">Voir plus de projets <span aria-hidden="true">+</span></button></div>
@@ -845,6 +871,19 @@
 </div>
 
 
+<section class="pd" id="pourquoi" aria-label="Plus de clients grâce à Internet">
+  <div class="wrap">
+    <div class="kick">Présence digitale · Île-de-France</div>
+    <h2 class="h2 rv" style="margin-top:14px">Plus de clients grâce à Internet,<br><span class="it">en 3 étapes.</span></h2>
+    <ol class="pd-cards">
+      <li class="main"><b class="pn">01</b><h3>Être vu</h3><p>Instagram, TikTok, Facebook, LinkedIn : des vidéos et des posts réguliers qui font parler de vous.</p><ul class="pd-chips"><li>Reels &amp; TikTok</li><li>Posts</li><li>Stories</li><li>Montage pro</li></ul></li>
+      <li><b class="pn">02</b><h3>Être choisi</h3><p>Une image pro et de bons avis : on vous choisit plutôt que le concurrent d'à côté.</p><ul class="pd-chips"><li>DA &amp; logo</li><li>Avis Google</li></ul></li>
+      <li><b class="pn">03</b><h3>Être trouvé</h3><p>Quand on cherche votre métier près de chez soi, sur Google ou une IA, c'est vous qui sortez.</p><ul class="pd-chips"><li>Fiche Google</li><li>Site web</li><li>ChatGPT</li></ul></li>
+    </ol>
+    <p class="pd-local"><i aria-hidden="true"></i>Basé en Île-de-France, je me déplace et je réponds vite.</p>
+  </div>
+</section>
+
 <section class="services" id="services">
   <div class="wrap">
     <div class="kick">Ce que je fais</div>
@@ -880,6 +919,53 @@
   </div>
 </section>
 
+<section class="qz" id="test" aria-label="Testez votre présence digitale">
+  <div class="sw-bg" aria-hidden="true"><i class="bub b1"></i><i class="bub b2"></i></div>
+  <div class="wrap qz-in">
+    <div class="qz-head">
+      <div class="kick">Test gratuit · 30 secondes</div>
+      <h2 class="h2" style="margin-top:14px">Votre commerce est-il <span class="it">vraiment visible ?</span></h2>
+      <p class="lead">Répondez à 3 questions. Vous voyez tout de suite votre note, ce que voient vos clients sur Google, et ce qui vous fait perdre des ventes.</p>
+    </div>
+    <div class="qz-grid">
+      <form class="qz-form" id="qzForm" onsubmit="return false">
+        <fieldset><legend><b>1</b> Votre métier</legend><div class="qz-chips" id="qzMetier">
+          <button type="button" data-m="coiffeur" data-p="35" class="on">Coiffeur</button><button type="button" data-m="restaurant" data-p="25">Restaurant</button><button type="button" data-m="boulangerie" data-p="8">Boulangerie</button><button type="button" data-m="épicerie" data-p="20">Épicerie</button><button type="button" data-m="fleuriste" data-p="40">Fleuriste</button><button type="button" data-m="garage" data-p="180">Garage</button><button type="button" data-m="institut de beauté" data-p="50">Institut de beauté</button><button type="button" data-m="boutique" data-p="45">Boutique</button>
+        </div></fieldset>
+        <fieldset><legend><b>2</b> Votre ville</legend>
+          <select id="qzVille" aria-label="Votre ville"><option>Presles</option><option selected>L'Isle-Adam</option><option>Beaumont-sur-Oise</option><option>Persan</option><option>Parmain</option><option>Montsoult</option><option>Val-d'Oise</option></select>
+        </fieldset>
+        <fieldset><legend><b>3</b> Ce que vous avez déjà</legend><div class="qz-checks" id="qzChecks">
+          <label><input type="checkbox" data-pts="20" data-miss="une fiche Google complète"><span>Une fiche Google complète, avec photos et horaires</span></label>
+          <label><input type="checkbox" data-pts="15" data-miss="des avis Google"><span>Plus de 20 avis Google</span></label>
+          <label><input type="checkbox" data-pts="20" data-miss="des réseaux actifs"><span>Un Instagram ou un TikTok actif chaque semaine</span></label>
+          <label><input type="checkbox" data-pts="15" data-miss="des vidéos"><span>Des vidéos (reels, TikTok)</span></label>
+          <label><input type="checkbox" data-pts="15" data-miss="un site web" data-site><span>Un site web</span></label>
+          <label><input type="checkbox" data-pts="15" data-miss="une image pro"><span>Une image pro : logo, couleurs, feed cohérent</span></label>
+        </div></fieldset>
+        <fieldset><legend><b>+</b> Panier moyen d'un client : <output id="qzPanierV">35 €</output></legend>
+          <input type="range" id="qzPanier" min="5" max="250" step="5" value="35" aria-label="Panier moyen en euros">
+        </fieldset>
+      </form>
+      <div class="qz-res" aria-live="polite">
+        <div class="qz-score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle id="qzArc" cx="60" cy="60" r="52"/></svg><div><b id="qzScore">0</b><span>/ 100</span></div></div>
+        <p class="qz-verdict" id="qzVerdict">À construire</p>
+        <div class="qz-serp">
+          <div class="qz-q">⌕ <span id="qzQuery">coiffeur L'Isle-Adam</span></div>
+          <div class="qz-cols">
+            <div><small>Aujourd'hui</small><ol id="qzNow"></ol></div>
+            <div><small>Avec Ngora</small><ol id="qzAfter"></ol></div>
+          </div>
+        </div>
+        <div class="qz-miss" id="qzMissBox"><small>Ce qui vous fait perdre des clients</small><p id="qzMiss"></p></div>
+        <div class="qz-reco"><div><small>Formule conseillée</small><b id="qzPlan">Actif · 499 €/mois</b></div><div><small>Rentabilisée dès</small><b><span id="qzN">15</span> clients en plus / mois</b></div></div>
+        <p class="qz-note">Estimation indicative, calculée sur votre panier moyen.</p>
+        <a class="btn" id="qzCta" href="#contact" data-wa>Recevoir mon audit gratuit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="pricing" id="tarifs">
   <div class="wrap">
     <div class="kick">Tarifs</div>
@@ -889,6 +975,11 @@
       <div class="plan hot"><span class="tag">Formule II · Recommandée</span><h3>Actif</h3><p class="for">On vous trouve, on vous choisit, on vous suit.</p><div class="price">499€<small> /mois</small></div><ul class="cmp"><li class="ok"><b>4 réseaux</b> (Instagram, TikTok, Facebook, YouTube Shorts)</li><li class="ok"><b>12 publications</b> par mois : posts, carrousels, stories</li><li class="ok">Idées, scripts et textes rédigés pour vous</li><li class="ok"><b>DA &amp; rebranding</b> : couleurs, feed, stories à la une, couvertures</li><li class="ok"><b>Fiche Google, annuaires et IA</b> : on vous trouve partout</li><li class="ok">Réponse à chaque avis Google et QR code « laissez un avis »</li><li class="ok"><b>8 vidéos</b> montées par mois, 1 tournage sur place</li><li class="ok">Motion design</li><li class="ok">Réponses aux commentaires et aux messages</li><li class="ok">Un point sur vos chiffres chaque mois</li><li class="no"><span class="sr">Non inclus : </span>Articles pour sortir sur Google</li><li class="no"><span class="sr">Non inclus : </span>Un site d'une page, pensé pour le téléphone</li></ul><a class="btn" href="#contact" data-wa>En parler</a></div>
       <div class="plan"><span class="tag">Formule III</span><h3>Complet</h3><p class="for">Je gère toute votre présence en ligne, site compris.</p><div class="price">699€<small> /mois</small></div><ul class="cmp"><li class="ok"><b>Tous vos réseaux</b>, LinkedIn compris</li><li class="ok"><b>20 publications</b> par mois : posts, carrousels, stories</li><li class="ok">Idées, scripts et textes rédigés pour vous</li><li class="ok"><b>DA &amp; rebranding</b> : couleurs, feed, stories à la une, couvertures</li><li class="ok"><b>Fiche Google, annuaires et IA</b> : on vous trouve partout</li><li class="ok">Réponse à chaque avis Google et QR code « laissez un avis »</li><li class="ok"><b>16 vidéos</b> montées par mois, tournage sur place</li><li class="ok">Motion design</li><li class="ok">Réponses aux commentaires et aux messages</li><li class="ok">Un point sur vos chiffres chaque mois</li><li class="ok"><b>2 articles</b> par mois pour sortir sur Google</li><li class="ok">Un site d'une page, pensé pour le téléphone</li></ul><a class="btn line" href="#contact" data-wa>En parler</a></div>
     </div>
+    <div class="mkt"><p class="mkt-t">Pour comparer, les prix habituels du marché</p><ul>
+      <li><span>Agence réseaux sociaux</span><b>500 à 1 500 €<small> /mois</small></b></li>
+      <li><span>Référencement Google</span><b>300 à 1 000 €<small> /mois</small></b></li>
+      <li><span>Site vitrine</span><b>1 500 à 5 000 €</b></li>
+    </ul></div>
     <p class="p-note">Sans engagement : vous arrêtez quand vous voulez. Comptez tout de même 3 mois pour voir de vrais résultats.</p>
   </div>
 </section>
@@ -969,7 +1060,7 @@
   // ---------- défilement fluide ----------
   let lenis=null;
   if(!reduce && window.Lenis){
-    lenis=new Lenis({lerp:.075,smoothWheel:true,wheelMultiplier:.95,touchMultiplier:1.2});
+    lenis=new Lenis({lerp:.075,smoothWheel:true,wheelMultiplier:.95,touchMultiplier:1.2});window.ngLenis=lenis;
     if(hasGsap){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
     else{const raf=t=>{lenis.raf(t);requestAnimationFrame(raf);};requestAnimationFrame(raf);}
   }
@@ -1194,22 +1285,38 @@
     sw.style.setProperty('--accent-c',COLORS[ci]);
   };
   const go=d=>{pos+=d;show();};
-  document.getElementById('swNext').addEventListener('click',()=>go(1));
-  document.getElementById('swPrev').addEventListener('click',()=>go(-1));
-  cards.forEach((c,k)=>c.addEventListener('click',()=>{const kOn=((pos%TOT)+TOT)%TOT;let d=k-kOn;if(d>TOT/2)d-=TOT;if(d<-TOT/2)d+=TOT;if(d)go(d);}));
+  const curC=()=>((pos%N)+N)%N;
+  const isPin=()=>sw.classList.contains('pinned');
+  const segY=i=>{const t=sw.getBoundingClientRect().top+scrollY,run=sw.offsetHeight-innerHeight;return t+run*(i+.5)/N;};
+  // aller à la marque i : en mode épinglé on fait défiler la page, sinon on tourne la roue
+  const want=i=>{i=((i%N)+N)%N;if(isPin()){const y=segY(i);window.ngLenis?window.ngLenis.scrollTo(y,{duration:1}):scrollTo({top:y,behavior:reduce?'auto':'smooth'});}else go(i-curC());};
+  document.getElementById('swNext').addEventListener('click',()=>want(curC()+1));
+  document.getElementById('swPrev').addEventListener('click',()=>want(curC()-1));
+  cards.forEach((c,k)=>c.addEventListener('click',()=>{const kOn=((pos%TOT)+TOT)%TOT;let d=k-kOn;if(d>TOT/2)d-=TOT;if(d<-TOT/2)d+=TOT;if(d){if(isPin())want(curC()+d);else go(d);}}));
   sw.addEventListener('keydown',e=>{const tl=e.target.closest&&e.target.closest('.rp-tabs');if(tl){const tabs=[...tl.querySelectorAll('.rp-tab')],i=tabs.indexOf(e.target);if(i<0)return;let j=-1;if(e.key==='ArrowRight')j=(i+1)%tabs.length;if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(j>=0){tabs[j].focus();tabs[j].click();e.preventDefault();}return;}if(e.key==='ArrowRight'){go(1);}if(e.key==='ArrowLeft'){go(-1);}});
   // glisser au doigt
   let sx=null;const stage=sw.querySelector('.sw-stage');
   let sy=null;
   stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
-  stage.addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1);sx=sy=null;});
+  stage.addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5)want(curC()+(dx<0?1:-1));sx=sy=null;});
   // onglets de chaque marque
   parts('.sw-work').forEach(w=>{const tabs=[...w.querySelectorAll('.rp-tab')],panes=[...w.querySelectorAll('.rp-pane')];
     tabs.forEach(t=>t.addEventListener('click',()=>{const k=t.dataset.tab;tabs.forEach(x=>{const on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on));});
       panes.forEach(p=>{const on=p.dataset.pane===k;p.classList.toggle('on',on);if(!on)p.querySelectorAll('video').forEach(v=>v.pause());});}));});
   // la vidéo du centre ne joue que si la section est visible
-  new IntersectionObserver(e=>{swVis=e[0].isIntersecting;const v=sw.querySelector('.sw-card.on video');if(!v)return;swVis?v.play().catch(()=>{}):v.pause();},{threshold:.2}).observe(sw);
+  new IntersectionObserver(e=>{swVis=e[0].isIntersecting;const v=sw.querySelector('.sw-card.on video');if(!v)return;swVis?v.play().catch(()=>{}):v.pause();},{threshold:.05}).observe(sw);
   show();
+  // une marque par écran : la section reste fixe et le défilement fait passer d'une marque à l'autre
+  const prog=parts('.sw-prog i');
+  const onScroll=()=>{if(!isPin())return;const r=sw.getBoundingClientRect(),run=sw.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/run));const i=Math.min(N-1,Math.floor(p*N));
+    prog.forEach((x,k)=>x.classList.toggle('on',k===i));if(i!==curC())go(i-curC());};
+  const fitPin=()=>{if(reduce)return;const was=isPin();sw.classList.add('pinned');
+    const pane=sw.querySelector('.sw-work.on .rp-panes'),pin=sw.querySelector('.sw-pin');
+    const ok=innerHeight>=560&&pane&&pane.clientHeight>=(innerWidth>900?200:140)&&sw.querySelector('.sw-works').getBoundingClientRect().bottom<=pin.getBoundingClientRect().bottom+2;
+    if(!ok)sw.classList.remove('pinned');if(ok!==was&&hasGsap)ScrollTrigger.refresh();onScroll();};
+  addEventListener('scroll',onScroll,{passive:true});
+  let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitPin,200);});
+  fitPin();if(document.fonts)document.fonts.ready.then(fitPin);
   // arrivée par une ancre : afficher la bonne marque du showroom ou déplier « Voir plus de projets »
   try{const hEl=location.hash.length>1&&document.querySelector(location.hash);if(hEl){const w=hEl.closest('.sw-work');if(w){go(((+w.dataset.c-(((pos%N)+N)%N))+N)%N);}const mc=hEl.closest('#moreCases');if(mc&&mc.hidden)document.getElementById('moreCasesBtn').click();setTimeout(()=>hEl.scrollIntoView(),80);}}catch(e){}
 
@@ -1300,6 +1407,49 @@
   const t0=Date.now();let sent=false;
   const bye=()=>{if(sent)return;sent=true;const s=Math.round((Date.now()-t0)/1000);send('temps-sur-page',{secondes:s,tranche:s<15?'<15s':s<60?'15-60s':s<180?'1-3min':'>3min'});};
   addEventListener('pagehide',bye);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bye();});
+})();
+</script>
+<script>
+// ---------- test présence digitale (calcul local, rien n'est envoyé) ----------
+(function(){
+  const f=document.getElementById('qzForm');if(!f)return;
+  const $=id=>document.getElementById(id);
+  const chips=[...document.querySelectorAll('#qzMetier button')],checks=[...document.querySelectorAll('#qzChecks input')];
+  const range=$('qzPanier'),cta=$('qzCta');let metier='coiffeur',touched=false;
+  const RIVAUX=['Concurrent A','Concurrent B','Concurrent C','Concurrent D'];
+  function li(t,c,rank){return '<li class="'+(c||'')+'"><i>'+rank+'.</i>'+t+'</li>';}
+  function upd(){
+    const score=checks.reduce((a,c)=>a+(c.checked?+c.dataset.pts:0),0);
+    const ville=$('qzVille').value,panier=+range.value;
+    $('qzPanierV').textContent=panier+' €';
+    $('qzScore').textContent=score;
+    $('qzArc').style.strokeDashoffset=327-327*score/100;
+    const col=score<40?'#FF5A5F':score<70?'#FFB020':'#3DDC97';
+    f.closest('.qz').style.setProperty('--qz-c',col);
+    $('qzVerdict').textContent=score<40?'À construire : vos clients vont chez le voisin':score<70?'Fragile : vous perdez des clients chaque semaine':'Solide : il reste à passer devant tout le monde';
+    $('qzQuery').textContent=metier+' '+ville;
+    const g=checks[0].checked,a=checks[1].checked;
+    let now='';
+    if(!g){now=li(RIVAUX[0],'',1)+li(RIVAUX[1],'',2)+li(RIVAUX[2],'',3)+'<li class="gone">Votre commerce n\'apparaît pas</li>';}
+    else{const r=a?2:4;for(let i=1;i<=4;i++)now+=i===r?li('Votre commerce','you low',i):li(RIVAUX[i>r?i-2:i-1],'',i);}
+    $('qzNow').innerHTML=now;
+    $('qzAfter').innerHTML=li('Votre commerce ★★★★★','you',1)+li(RIVAUX[0],'',2)+li(RIVAUX[1],'',3)+li(RIVAUX[2],'',4);
+    const miss=checks.filter(c=>!c.checked).map(c=>c.dataset.miss);
+    $('qzMissBox').hidden=!miss.length;
+    $('qzMiss').textContent=miss.length?('Il vous manque '+(miss.length>1?miss.slice(0,-1).join(', ')+' et '+miss[miss.length-1]:miss[0])+'.'):'';
+    const site=checks.find(c=>'site' in c.dataset).checked;
+    const plan=score>=70?['Visible',299]:(!site&&score<50)?['Complet',699]:['Actif',499];
+    $('qzPlan').textContent=plan[0]+' · '+plan[1]+' €/mois';
+    const n=Math.max(1,Math.ceil(plan[1]/panier));
+    $('qzN').textContent=n;
+    const msg="Bonjour Rayan, j'ai fait le test de présence digitale sur votre site.\nMétier : "+metier+" à "+ville+"\nMa note : "+score+"/100"+(miss.length?"\nIl me manque : "+miss.join(', '):'')+"\nFormule conseillée : "+plan[0]+"\nJ'aimerais mon audit gratuit.";
+    {cta.href='https://wa.me/33649288390?text='+encodeURIComponent(msg);cta.target='_blank';cta.rel='noopener';}
+  }
+  chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(x=>x.classList.toggle('on',x===b));metier=b.dataset.m;if(!touched){range.value=b.dataset.p;}upd();}));
+  range.addEventListener('input',()=>{touched=true;upd();});
+  f.addEventListener('change',upd);
+  cta.addEventListener('click',()=>{if(window.ngTrack)window.ngTrack('test-presence',{score:$('qzScore').textContent,metier:metier});});
+  upd();
 })();
 </script>
 </body>
