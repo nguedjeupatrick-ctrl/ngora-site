@@ -644,6 +644,57 @@
     .pd-why{margin-top:50px}
     .pd-swipe{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:8px}
   }
+  /* ---------- test présence digitale ---------- */
+  .qz{position:relative;background:#0D0E14;color:var(--paper);overflow:hidden;padding:clamp(80px,10vw,140px) 0;--accent-c:#2F3BFF}
+  .qz-in{position:relative;z-index:2}
+  .qz .kick{color:var(--cobalt-soft)}.qz .it{color:var(--cobalt-soft)}.qz .lead{color:#C9C7C1;margin-top:20px;max-width:56ch}
+  .qz-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:clamp(36px,5vw,60px);align-items:start}
+  .qz-form{display:flex;flex-direction:column;gap:26px}
+  .qz fieldset{border:none;display:flex;flex-direction:column;gap:12px}
+  .qz legend{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#B9B7B1;margin-bottom:12px}
+  .qz legend b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--cobalt);color:#fff;align-items:center;justify-content:center;margin-right:8px;font-size:.75rem;letter-spacing:0}
+  .qz legend output{color:var(--paper);font-family:var(--serif);font-size:1.3rem;letter-spacing:0;text-transform:none}
+  .qz-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .qz-chips button{padding:10px 16px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(239,237,232,.3);font-size:.9rem;min-height:44px;transition:background .25s,color .25s,box-shadow .25s}
+  .qz-chips button:hover{box-shadow:inset 0 0 0 1px var(--paper)}
+  .qz-chips button.on{background:var(--paper);color:var(--ink)}
+  .qz select{appearance:none;-webkit-appearance:none;background:rgba(239,237,232,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23EFEDE8' stroke-width='1.5'/%3E%3C/svg%3E") right 16px center/12px no-repeat;color:var(--paper);border:1px solid rgba(239,237,232,.3);border-radius:14px;padding:12px 44px 12px 16px;font:inherit;font-size:1rem;min-height:48px;max-width:340px}
+  .qz select option{color:#111}
+  .qz-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .qz-checks label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(239,237,232,.2);cursor:pointer;font-size:.92rem;line-height:1.3;transition:background .25s,box-shadow .25s}
+  .qz-checks input{appearance:none;-webkit-appearance:none;flex:0 0 20px;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(239,237,232,.5);margin-top:1px;display:grid;place-content:center;transition:background .2s}
+  .qz-checks input:checked{background:var(--cobalt);border-color:var(--cobalt)}
+  .qz-checks input:checked::after{content:"✓";color:#fff;font-size:.75rem;font-weight:800}
+  .qz-checks input:focus-visible{outline:2px solid var(--cobalt-soft);outline-offset:2px}
+  .qz-checks label:has(input:checked){background:rgba(47,59,255,.18);box-shadow:inset 0 0 0 1px var(--cobalt)}
+  .qz input[type=range]{width:100%;max-width:420px;accent-color:var(--cobalt);min-height:32px}
+  .qz-res{position:sticky;top:100px;background:rgba(239,237,232,.06);border:1px solid rgba(239,237,232,.14);border-radius:26px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .qz-score{display:flex;align-items:center;gap:18px}
+  .qz-score svg{width:96px;height:96px;transform:rotate(-90deg);flex:0 0 auto}
+  .qz-score circle{fill:none;stroke-width:10;stroke:rgba(239,237,232,.12)}
+  .qz-score #qzArc{stroke:var(--qz-c,#FF5A5F);stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),stroke .5s}
+  .qz-score b{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,6vw,4.6rem);line-height:1;font-variant-numeric:tabular-nums}
+  .qz-score span{color:#B9B7B1;font-size:1rem;margin-left:4px}
+  .qz-verdict{font-weight:800;font-size:1.4rem;letter-spacing:-.02em;color:var(--qz-c,#FF5A5F);transition:color .5s}
+  .qz small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#B9B7B1;margin-bottom:6px}
+  .qz-serp{background:#F7F6F2;color:#111;border-radius:18px;padding:14px}
+  .qz-q{background:#fff;border-radius:99px;padding:9px 14px;box-shadow:0 1px 4px rgba(0,0,0,.12);font-size:.88rem;margin-bottom:12px}
+  .qz-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .qz-cols small{color:#6b6a66}
+  .qz-cols ol{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:.78rem}
+  .qz-cols li{background:#fff;border-radius:8px;padding:6px 8px;color:#777;display:flex;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qz-cols li i{font-style:normal;color:#aaa;flex:0 0 auto}
+  .qz-cols li.you{color:#111;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--cobalt)}
+  .qz-cols li.you.low{box-shadow:inset 0 0 0 1.5px #FF5A5F}
+  .qz-cols li.gone{background:transparent;border:1px dashed #c9c7c1;color:#FF5A5F;font-weight:600;white-space:normal}
+  .qz-miss p{font-size:.98rem;line-height:1.4}
+  .qz-reco{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid rgba(239,237,232,.14);padding-top:14px}
+  .qz-reco b{font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+  .qz-note{font-size:.76rem;color:#8B8A86}
+  .qz .btn{background:var(--paper);color:var(--ink);justify-content:center}
+  .qz .btn:hover{background:var(--cobalt);color:var(--paper)}
+  @media (max-width:900px){.qz-grid{grid-template-columns:1fr}.qz-res{position:relative;top:0}.qz-checks{grid-template-columns:1fr}}
+  @media (max-width:420px){.qz-cols{grid-template-columns:1fr}.qz-reco{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="no-js">
@@ -659,6 +710,7 @@
     <a href="#travaux">Réalisations</a>
     <a href="#services">Services</a>
     <a href="#site-web">Sites web</a>
+    <a href="#test">Test gratuit</a>
     <a href="#tarifs">Tarifs</a>
   </nav>
   <a href="#contact" class="nav-cta" data-wa>Audit gratuit</a>
@@ -757,6 +809,53 @@
         <tr><th scope="row">Référencement Google</th><td>300 à 1 000 € / mois</td></tr>
         <tr><th scope="row">Site vitrine</th><td>1 500 à 5 000 €</td></tr>
       </table>
+    </div>
+  </div>
+</section>
+
+<section class="qz" id="test" aria-label="Testez votre présence digitale">
+  <div class="sw-bg" aria-hidden="true"><i class="bub b1"></i><i class="bub b2"></i></div>
+  <div class="wrap qz-in">
+    <div class="qz-head">
+      <div class="kick">Test gratuit · 30 secondes</div>
+      <h2 class="h2" style="margin-top:14px">Votre commerce est-il <span class="it">vraiment visible ?</span></h2>
+      <p class="lead">Répondez à 3 questions. Vous voyez tout de suite votre note, ce que voient vos clients sur Google, et ce qui vous fait perdre des ventes.</p>
+    </div>
+    <div class="qz-grid">
+      <form class="qz-form" id="qzForm" onsubmit="return false">
+        <fieldset><legend><b>1</b> Votre métier</legend><div class="qz-chips" id="qzMetier">
+          <button type="button" data-m="coiffeur" data-p="35" class="on">Coiffeur</button><button type="button" data-m="restaurant" data-p="25">Restaurant</button><button type="button" data-m="boulangerie" data-p="8">Boulangerie</button><button type="button" data-m="épicerie" data-p="20">Épicerie</button><button type="button" data-m="fleuriste" data-p="40">Fleuriste</button><button type="button" data-m="garage" data-p="180">Garage</button><button type="button" data-m="institut de beauté" data-p="50">Institut de beauté</button><button type="button" data-m="boutique" data-p="45">Boutique</button>
+        </div></fieldset>
+        <fieldset><legend><b>2</b> Votre ville</legend>
+          <select id="qzVille" aria-label="Votre ville"><option>Presles</option><option selected>L'Isle-Adam</option><option>Beaumont-sur-Oise</option><option>Persan</option><option>Parmain</option><option>Montsoult</option><option>Val-d'Oise</option></select>
+        </fieldset>
+        <fieldset><legend><b>3</b> Ce que vous avez déjà</legend><div class="qz-checks" id="qzChecks">
+          <label><input type="checkbox" data-pts="20" data-miss="une fiche Google complète"><span>Une fiche Google complète, avec photos et horaires</span></label>
+          <label><input type="checkbox" data-pts="15" data-miss="des avis Google"><span>Plus de 20 avis Google</span></label>
+          <label><input type="checkbox" data-pts="20" data-miss="des réseaux actifs"><span>Un Instagram ou un TikTok actif chaque semaine</span></label>
+          <label><input type="checkbox" data-pts="15" data-miss="des vidéos"><span>Des vidéos (reels, TikTok)</span></label>
+          <label><input type="checkbox" data-pts="15" data-miss="un site web" data-site><span>Un site web</span></label>
+          <label><input type="checkbox" data-pts="15" data-miss="une image pro"><span>Une image pro : logo, couleurs, feed cohérent</span></label>
+        </div></fieldset>
+        <fieldset><legend><b>+</b> Panier moyen d'un client : <output id="qzPanierV">35 €</output></legend>
+          <input type="range" id="qzPanier" min="5" max="250" step="5" value="35" aria-label="Panier moyen en euros">
+        </fieldset>
+      </form>
+      <div class="qz-res" aria-live="polite">
+        <div class="qz-score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle id="qzArc" cx="60" cy="60" r="52"/></svg><div><b id="qzScore">0</b><span>/ 100</span></div></div>
+        <p class="qz-verdict" id="qzVerdict">À construire</p>
+        <div class="qz-serp">
+          <div class="qz-q">⌕ <span id="qzQuery">coiffeur L'Isle-Adam</span></div>
+          <div class="qz-cols">
+            <div><small>Aujourd'hui</small><ol id="qzNow"></ol></div>
+            <div><small>Avec Ngora</small><ol id="qzAfter"></ol></div>
+          </div>
+        </div>
+        <div class="qz-miss" id="qzMissBox"><small>Ce qui vous fait perdre des clients</small><p id="qzMiss"></p></div>
+        <div class="qz-reco"><div><small>Formule conseillée</small><b id="qzPlan">Actif · 499 €/mois</b></div><div><small>Rentabilisée dès</small><b><span id="qzN">15</span> clients en plus / mois</b></div></div>
+        <p class="qz-note">Estimation indicative, calculée sur votre panier moyen.</p>
+        <a class="btn" id="qzCta" href="#contact" data-wa>Recevoir mon audit gratuit</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1300,6 +1399,49 @@
   const t0=Date.now();let sent=false;
   const bye=()=>{if(sent)return;sent=true;const s=Math.round((Date.now()-t0)/1000);send('temps-sur-page',{secondes:s,tranche:s<15?'<15s':s<60?'15-60s':s<180?'1-3min':'>3min'});};
   addEventListener('pagehide',bye);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bye();});
+})();
+</script>
+<script>
+// ---------- test présence digitale (calcul local, rien n'est envoyé) ----------
+(function(){
+  const f=document.getElementById('qzForm');if(!f)return;
+  const $=id=>document.getElementById(id);
+  const chips=[...document.querySelectorAll('#qzMetier button')],checks=[...document.querySelectorAll('#qzChecks input')];
+  const range=$('qzPanier'),cta=$('qzCta');let metier='coiffeur',touched=false;
+  const RIVAUX=['Concurrent A','Concurrent B','Concurrent C','Concurrent D'];
+  function li(t,c,rank){return '<li class="'+(c||'')+'"><i>'+rank+'.</i>'+t+'</li>';}
+  function upd(){
+    const score=checks.reduce((a,c)=>a+(c.checked?+c.dataset.pts:0),0);
+    const ville=$('qzVille').value,panier=+range.value;
+    $('qzPanierV').textContent=panier+' €';
+    $('qzScore').textContent=score;
+    $('qzArc').style.strokeDashoffset=327-327*score/100;
+    const col=score<40?'#FF5A5F':score<70?'#FFB020':'#3DDC97';
+    f.closest('.qz').style.setProperty('--qz-c',col);
+    $('qzVerdict').textContent=score<40?'À construire : vos clients vont chez le voisin':score<70?'Fragile : vous perdez des clients chaque semaine':'Solide : il reste à passer devant tout le monde';
+    $('qzQuery').textContent=metier+' '+ville;
+    const g=checks[0].checked,a=checks[1].checked;
+    let now='';
+    if(!g){now=li(RIVAUX[0],'',1)+li(RIVAUX[1],'',2)+li(RIVAUX[2],'',3)+'<li class="gone">Votre commerce n\'apparaît pas</li>';}
+    else{const r=a?2:4;for(let i=1;i<=4;i++)now+=i===r?li('Votre commerce','you low',i):li(RIVAUX[i>r?i-2:i-1],'',i);}
+    $('qzNow').innerHTML=now;
+    $('qzAfter').innerHTML=li('Votre commerce ★★★★★','you',1)+li(RIVAUX[0],'',2)+li(RIVAUX[1],'',3)+li(RIVAUX[2],'',4);
+    const miss=checks.filter(c=>!c.checked).map(c=>c.dataset.miss);
+    $('qzMissBox').hidden=!miss.length;
+    $('qzMiss').textContent=miss.length?('Il vous manque '+(miss.length>1?miss.slice(0,-1).join(', ')+' et '+miss[miss.length-1]:miss[0])+'.'):'';
+    const site=checks.find(c=>'site' in c.dataset).checked;
+    const plan=score>=70?['Visible',299]:(!site&&score<50)?['Complet',699]:['Actif',499];
+    $('qzPlan').textContent=plan[0]+' · '+plan[1]+' €/mois';
+    const n=Math.max(1,Math.ceil(plan[1]/panier));
+    $('qzN').textContent=n;
+    const msg="Bonjour Rayan, j'ai fait le test de présence digitale sur votre site.\nMétier : "+metier+" à "+ville+"\nMa note : "+score+"/100"+(miss.length?"\nIl me manque : "+miss.join(', '):'')+"\nFormule conseillée : "+plan[0]+"\nJ'aimerais mon audit gratuit.";
+    {cta.href='https://wa.me/33649288390?text='+encodeURIComponent(msg);cta.target='_blank';cta.rel='noopener';}
+  }
+  chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(x=>x.classList.toggle('on',x===b));metier=b.dataset.m;if(!touched){range.value=b.dataset.p;}upd();}));
+  range.addEventListener('input',()=>{touched=true;upd();});
+  f.addEventListener('change',upd);
+  cta.addEventListener('click',()=>{if(window.ngTrack)window.ngTrack('test-presence',{score:$('qzScore').textContent,metier:metier});});
+  upd();
 })();
 </script>
 </body>
