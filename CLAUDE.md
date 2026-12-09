@@ -24,7 +24,8 @@ vignettes, branding et sites web pour les marques. Tout le site tient dans `inde
 - Mission : aider les marques et les personnes qui ont un bon produit mais une image qui ne vend pas,
   sur tous les canaux (Instagram, TikTok, YouTube Shorts, LinkedIn, Facebook, site web), moins cher qu'une agence.
 - Haut de page sombre (bulles) : intro = logo chrome 3D qui grossit puis se pose, accroche courte, showreel 3 vidéos, chiffres.
-- Ordre : haut de page → « Plus de clients grâce à Internet » (#pourquoi, 3 étapes, 7 briques, pourquoi moi) → Réalisations (showroom) → Ce que je fais → Sites web → Tarifs → Méthode → FAQ → Contact.
+- Ordre (branche carte-blanche) : haut de page → Réalisations (showroom épinglé : une marque par écran, le défilement fait passer à la suivante) → « Plus de clients grâce à Internet » (#pourquoi, 3 cartes : Être vu = réseaux, Être choisi, Être trouvé + 1 ligne Île-de-France) → Ce que je fais → Sites web → Test gratuit (#test) → Tarifs (+ prix du marché) → Méthode → FAQ → Contact.
+- Plus de police manuscrite : Instrument Serif retirée, les mots clés `.it` sont en Inter Tight 800 bleu.
 - Onglets : Tutoria = Contenu, Feed, Motion, Vignettes. Continent Store = Résultats, Feed, Contenu (cartes façon TikTok, vues par maillot), Site web, Motion.
 - Services : Gestion des réseaux, DA & rebranding, Montage pro, Motion design, Vignettes & stories, Sites web, Google & IA.
 - Tarifs sans engagement, tableau coche / croix : Visible 299 € (2 réseaux, 4 publications), Actif 499 € (4 réseaux, 12 publications, 8 vidéos), Complet 699 € (tous les réseaux, 20 publications, 16 vidéos, 2 articles, site d'une page). Pas d'URSSAF ni de factures sur le site.
